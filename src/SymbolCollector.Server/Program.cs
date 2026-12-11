@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Server.Kestrel.Core;
+using Sentry.Serilog;
 using Serilog;
 using SystemEnvironment = System.Environment;
 
@@ -75,7 +76,8 @@ public class Program
                     o.MinimumBreadcrumbLevel = LogLevel.Debug;
                     o.CaptureFailedRequests = true;
                     o.EnableLogs = true;
-                    o.Experimental.EnableMetrics = true;
+                    // Applies Serilog LogContext properties to every event, including those captured before the first Serilog log.
+                    o.UseSerilog();
 
                     // https://github.com/getsentry/symbol-collector/issues/205
                     // o.CaptureBlockingCalls = true;

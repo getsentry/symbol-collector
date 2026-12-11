@@ -39,8 +39,6 @@ public class Host
         SentrySdk.Init(o =>
         {
             o.CaptureFailedRequests = true;
-            o.EnableLogs = true;
-            o.Experimental.EnableMetrics = true;
 
             o.SetBeforeSend(@event =>
             {

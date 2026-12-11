@@ -220,8 +220,6 @@ internal class Program
             o.Debug = true;
             o.IsGlobalModeEnabled = true;
             o.CaptureFailedRequests = true;
-            o.EnableLogs = true;
-            o.Experimental.EnableMetrics = true;
 
 #if DEBUG
             o.Environment = "development";

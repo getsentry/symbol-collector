@@ -32,11 +32,8 @@ public class Startup
             .ConfigureLogging(l =>
             {
                 // TODO: Should also be added via IHostBuilder extension
-                l.AddSentry(o =>
-                {
-                    o.EnableLogs = true;
-                    o.InitializeSdk = false;
-                });
+                // Sentry is initialized by the app with SentrySdk.Init; this only adds the logger provider.
+                l.AddSentry();
                 l.AddSimpleConsole(o => o.ColorBehavior = LoggerColorBehavior.Disabled);
             })
             .Build();
