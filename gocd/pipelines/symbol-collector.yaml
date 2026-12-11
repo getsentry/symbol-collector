@@ -20,8 +20,6 @@ pipelines:
                 destination: symbol-collector
         stages:
             - checks:
-                  approval:
-                      type: manual
                   fetch_materials: true
                   jobs:
                       checks:
@@ -49,6 +47,12 @@ pipelines:
                   fetch_materials: true
                   jobs:
                       deploy:
+                          environment_variables:
+                              # k8s-deploy dispatches GitHub workflows using these App credentials.
+                              GITHUB_APP_ID: "{{SECRET:[devinfra-github][app_id]}}"
+                              GITHUB_APP_PRIVATE_KEY: "{{SECRET:[devinfra-github][private_key]}}"
+                              ARGOCD_ONLY: "true"
+                              ARGOCD_SERVICE: symbol-collector
                           timeout: 1200
                           elastic_profile_id: symbol-collector
                           tasks:
