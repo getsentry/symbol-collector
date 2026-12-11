@@ -35,15 +35,12 @@ jobs:
         uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
         with:
           log-accepted-android-sdk-licenses: false
-          # The action defaults to "tools platform-tools", but the obsolete "tools"
-          # package was removed from Google's repository and now fails the step.
-          packages: platform-tools
 
       - name: Install .NET SDK
         uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
         with:
           # .NET 11 is not preinstalled on the runners, so this installs the
-          # prerelease SDK pinned in global.json (single source of truth).
+          # SDK pinned in global.json (single source of truth).
           global-json-file: global.json
 
       - name: Install Workloads
