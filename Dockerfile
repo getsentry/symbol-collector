@@ -1,6 +1,6 @@
 # This Dockerfile builds the Server component of Symbol Collector.
 
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS builder
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS builder
 WORKDIR /app
 
 # Copy the whole solution into the first stage
@@ -16,7 +16,7 @@ RUN ls -lah ./server/
 WORKDIR /app/server/src/SymbolCollector.Server/
 RUN dotnet publish -c Release -o ../../out
 
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS runtime
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS runtime
 # .NET on Linux trusts the OS CA store. Pull the latest ca-certificates so CA
 # distrust updates ship even when the base image lags behind Ubuntu security.
 RUN apt-get update \

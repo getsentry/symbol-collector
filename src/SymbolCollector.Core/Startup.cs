@@ -5,6 +5,7 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Console;
 using Microsoft.Extensions.Options;
+using Sentry.Extensibility;
 
 namespace SymbolCollector.Core;
 
@@ -32,11 +33,8 @@ public class Startup
             .ConfigureLogging(l =>
             {
                 // TODO: Should also be added via IHostBuilder extension
-                l.AddSentry(o =>
-                {
-                    o.EnableLogs = true;
-                    o.InitializeSdk = false;
-                });
+                // Sentry is initialized by the app with SentrySdk.Init; this only adds the logger provider.
+                l.AddSentry();
                 l.AddSimpleConsole(o => o.ColorBehavior = LoggerColorBehavior.Disabled);
             })
             .Build();
@@ -46,6 +44,8 @@ public class Startup
 
     private static void ConfigureServices(IServiceCollection services)
     {
+        // Sentry is initialized with SentrySdk.Init, and since Sentry 7 the logging integration no longer registers IHub.
+        services.AddSingleton<IHub>(HubAdapter.Instance);
         services.AddSingleton<Client>();
         services.AddSingleton<ObjectFileParser>();
         services.AddSingleton<SentryClientMetrics>();

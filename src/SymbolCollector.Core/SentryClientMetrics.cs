@@ -8,9 +8,9 @@ namespace SymbolCollector.Core;
 /// A decorator for <see cref="ClientMetrics"/> that also emits metrics to Sentry's trace-connected metrics API.
 /// </summary>
 /// <remarks>
-/// This integrates with Sentry SDK 6.1.0's new experimental trace-connected metrics feature.
+/// Uses Sentry's experimental trace-connected metrics API.
 /// Metrics are attached to the current trace/span for correlation in Sentry's UI.
-/// Enable with <c>options.Experimental.EnableMetrics = true</c>.
+/// Metrics are sent by default; return <c>null</c> from <c>SetBeforeSendMetric</c> to drop them.
 /// </remarks>
 public class SentryClientMetrics : ClientMetrics
 {
