@@ -1,5 +1,46 @@
 # Changelog
 
+## 2.4.1
+
+### New Features ✨
+
+- Upgrade Sentry SDK to 6.1.0-alpha.1 and add trace-connected met… by @bruno-garcia and @claude in [#252](https://github.com/getsentry/symbol-collector/pull/252)
+
+### Bug Fixes 🐛
+
+- (cloudbuild) Use actual repo name parameter by @Flash0ver in [#256](https://github.com/getsentry/symbol-collector/pull/256)
+- Skip GCS upload for empty symbol batches by @anshitraj in [#266](https://github.com/getsentry/symbol-collector/pull/266)
+- Prevent premature batch closure on client cancellation by @bruno-garcia with @sentry in [#264](https://github.com/getsentry/symbol-collector/pull/264)
+- Clean up action version comments by @BYK in [#253](https://github.com/getsentry/symbol-collector/pull/253)
+
+### Internal Changes 🔧
+
+#### Gocd
+
+- Deploy automatically on merge to main by @oioki and @claude in [#273](https://github.com/getsentry/symbol-collector/pull/273)
+- Make App credentials available to image deploy jobs by @joshuarli in [#268](https://github.com/getsentry/symbol-collector/pull/268)
+- Use GitHub App credentials by @joshuarli in [#263](https://github.com/getsentry/symbol-collector/pull/263)
+
+#### Release
+
+- Bump craft to 3.9.0 and update config by @BYK with @sentry-junior in [#272](https://github.com/getsentry/symbol-collector/pull/272)
+- Fix changelog-preview permissions by @BYK in [#257](https://github.com/getsentry/symbol-collector/pull/257)
+- Bump Craft version to fix issues by @BYK in [#254](https://github.com/getsentry/symbol-collector/pull/254)
+- Switch from action-prepare-release to Craft by @BYK in [#251](https://github.com/getsentry/symbol-collector/pull/251)
+
+#### Other
+
+- (deps) Upgrade Sentry SDK to 6.1.0 by @Flash0ver and @claude in [#258](https://github.com/getsentry/symbol-collector/pull/258)
+- Fix build workflow (setup-android, macOS workloads) by @sentry-junior in [#270](https://github.com/getsentry/symbol-collector/pull/270)
+- Remove disabled changelog-preview workflow by @oioki and @claude in [#262](https://github.com/getsentry/symbol-collector/pull/262)
+- Pin GitHub Actions to full-length commit SHAs by @joshuarli in [#260](https://github.com/getsentry/symbol-collector/pull/260)
+- Use pull_request_target for changelog preview by @BYK in [#255](https://github.com/getsentry/symbol-collector/pull/255)
+
+### Other
+
+- bump .NET 11 and Sentry SDK 7.1.0 by @bruno-garcia and @claude with @sentry-junior in [#267](https://github.com/getsentry/symbol-collector/pull/267)
+- gocd: deploy symbol-collector through argocd by @tnt-sentry in [#274](https://github.com/getsentry/symbol-collector/pull/274)
+
 ## 2.3.1
 
 - upload apk if last upload was over 30 days ago by @bruno-garcia in [#249](https://github.com/getsentry/symbol-collector/pull/249)
